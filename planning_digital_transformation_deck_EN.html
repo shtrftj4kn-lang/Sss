@@ -776,7 +776,16 @@ html,body{overscroll-behavior:none; -webkit-tap-highlight-color:transparent}
 </head>
 <body>
 <div id="stage">
-  <div id="slideWrap"></div>
+  <div id="slideWrap">
+    <!-- Static fallback: replaced instantly by renderSlides() when JavaScript runs.
+         Visible only in viewers that block scripts (e.g. iPad Files/QuickLook preview). -->
+    <div style="max-width:720px; margin:auto; padding:36px 40px; background:var(--panel); border:1px solid var(--amber-dim); border-radius:16px; text-align:center">
+      <div style="font-family:var(--mono); font-size:13px; letter-spacing:.14em; color:var(--amber); margin-bottom:18px">&#9888; SCRIPTS ARE BLOCKED IN THIS VIEWER</div>
+      <div style="font-size:17px; line-height:1.7; margin-bottom:14px">This deck is an interactive app — the quick-preview you're in doesn't run JavaScript, so the slides can't start.</div>
+      <div style="font-size:16px; line-height:1.8; color:var(--muted); margin-bottom:18px"><b style="color:var(--ink)">On iPad:</b> open the deck's direct link in <b style="color:var(--ink)">Safari</b> (not the file preview), or open this file with a browser app. The PDF version works everywhere.</div>
+      <div dir="rtl" style="font-size:17px; line-height:2; border-top:1px solid var(--line); padding-top:16px">&#9888; هذه المعاينة تمنع تشغيل <span style="font-family:var(--mono)">JavaScript</span> فلا يمكن للعرض أن يبدأ.<br>على الآيباد: افتح <b>الرابط المباشر للعرض في Safari</b> (وليس معاينة الملف)، أو افتح الملف بتطبيق متصفح. نسخة الـ<span style="font-family:var(--mono)">PDF</span> تعمل في أي مكان.</div>
+    </div>
+  </div>
 
   <div class="barRow">
     <button class="scriptBtn" onclick="toggleDrawer()">&#9636; Show Script <span class="k">[S]</span></button>
