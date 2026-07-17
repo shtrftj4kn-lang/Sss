@@ -28,6 +28,22 @@ no server or internet connection required (fonts fall back gracefully offline).
 
 Swipe left/right on tablets to navigate.
 
+## Presenting from an iPad
+
+The deck is touch-first on tablets — no keyboard needed:
+
+- **Swipe** left/right anywhere, or **tap the left/right edge** of the slide to navigate.
+- Extra touch buttons appear in the top bar: **⏯ Sim** (pause the live simulations —
+  shown only on sim slides), **⏱ Timer** (pace clock start/pause, ↺ reset),
+  **◼ Blackout**, and **⛶ Fullscreen**.
+- All fonts are **embedded in the file** — it renders identically with no internet.
+- In Safari, use **Share → Add to Home Screen** to run it as a fullscreen app
+  (the status bar and Safari chrome disappear).
+- A rotate hint appears in portrait; landscape is the intended orientation.
+- `planning_digital_transformation_deck_EN_handout.pdf` is a 54-page, 16:9,
+  day-mode export of every slide — a guaranteed-to-open fallback (Files/Books)
+  and a distributable handout.
+
 ## Presenter conveniences
 
 - **Pace timer** — real elapsed time vs. the planned rail, with a live
