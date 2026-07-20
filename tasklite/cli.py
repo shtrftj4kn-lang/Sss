@@ -23,7 +23,8 @@ def build_parser():
     done = sub.add_parser("done", help="mark a task as done")
     done.add_argument("id", type=int)
 
-    # TODO: add a "remove" subcommand that deletes a task by id.
+    remove = sub.add_parser("remove", help="delete a task")
+    remove.add_argument("id", type=int)
 
     return parser
 
@@ -50,6 +51,13 @@ def main(argv=None):
             print(exc, file=sys.stderr)
             return 1
         print(f"done #{task['id']}: {task['title']}")
+    elif args.command == "remove":
+        try:
+            task = store.remove(args.id)
+        except TaskNotFoundError as exc:
+            print(exc, file=sys.stderr)
+            return 1
+        print(f"removed #{task['id']}: {task['title']}")
     return 0
 
 

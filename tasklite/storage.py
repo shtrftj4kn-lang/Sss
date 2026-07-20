@@ -42,8 +42,14 @@ class TaskStore:
                 return task
         raise TaskNotFoundError(f"no task with id {task_id}")
 
-    # TODO: add a remove(task_id) method so the CLI can delete tasks; it
-    # should raise TaskNotFoundError for unknown ids, like mark_done does.
+    def remove(self, task_id):
+        tasks = self.load()
+        for i, task in enumerate(tasks):
+            if task["id"] == task_id:
+                del tasks[i]
+                self.save(tasks)
+                return task
+        raise TaskNotFoundError(f"no task with id {task_id}")
 
     # TODO: support a "priority" field on tasks (low/normal/high).
 

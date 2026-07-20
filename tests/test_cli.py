@@ -48,6 +48,22 @@ class CliTest(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("no task with id 42", err)
 
+    def test_remove(self):
+        self.run_cli("add", "buy milk")
+        self.run_cli("add", "walk dog")
+        code, out, _ = self.run_cli("remove", "1")
+        self.assertEqual(code, 0)
+        self.assertIn("removed #1: buy milk", out)
+
+        _, out, _ = self.run_cli("list")
+        self.assertNotIn("buy milk", out)
+        self.assertIn("[ ] #2 walk dog", out)
+
+    def test_remove_unknown_id(self):
+        code, _, err = self.run_cli("remove", "42")
+        self.assertEqual(code, 1)
+        self.assertIn("no task with id 42", err)
+
 
 if __name__ == "__main__":
     unittest.main()
